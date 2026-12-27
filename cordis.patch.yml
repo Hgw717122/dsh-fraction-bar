@@ -1,0 +1,3 @@
+- insert:
+    - id: fraction-bar
+      name: '@local/fraction-bar'
