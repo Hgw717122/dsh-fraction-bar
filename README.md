@@ -1,24 +1,26 @@
-# 分数横线
+# 分数横线 · 精简排版
 
-让 DeepSeek Harness 的助手回复以直观的上下结构显示分数，而不是把分数写成 `3/4` 或用多行横杠拼出来。
+让 DeepSeek Harness 的助手回复更清爽：分数显示为带分数线的上下结构，同时引导助手先给结论、少说废话、少堆无关代码，并使用规范的 Markdown。
 
 ## 安装
 
-在 DeepSeek Harness 的 **插件** 页安装并启用 **分数横线**。本仓库的 `package.json` 已声明 `dsh.bundle`，可直接从源码安装。
+在 DeepSeek Harness 的 **插件** 页安装并启用 **分数横线 · 精简排版**。公开发布版的 `package.json` 已声明 `dsh.bundle`，可直接从源码安装。
 
-## 使用
+## v1.1.0 更新内容
 
-在 **插件** 页启用 **分数横线** 后直接正常提问即可，不需要额外的命令或语法。插件会为主模型请求加入一段简短的分数显示规则，请助手写出 `$\frac{3}{4}$` 这样的 TeX；DSH 自带的公式渲染器会在回复落定后把它排成分子在上、分母在下的带横线分数，例如 $\frac{3}{4}$、$-\frac{3}{4}$、$1\frac{1}{2}$ 与 $\frac{x+1}{2}$。独立的等式可使用展示公式 `$$\frac{a}{b}$$`。
+- **精简回答，目标是省 token**：先给结论，删除空洞铺垫、重复说明和“为了显得完整”而罗列的整段代码。只保留与问题相关的最小代码片段或改动，不重复没有变化的代码。
+- **保留必要信息**：规则明确要求保留关键事实、限制条件和能正常工作的代码；用户要求详细解释、完整示例或完整代码时仍应提供，不是硬性截断。
+- **规范 Markdown**：短段落；并列信息用列表；标题只在有帮助时使用；块级内容前后留空行；代码围栏标注语言；非用户要求不加装饰性 emoji。
+- **分数排版**：主模型用 TeX 写分数，DSH 自带渲染器会把 $\frac{3}{4}$、$-\frac{1}{2}$、$1\frac{1}{4}$ 和 $\frac{x+1}{2}$ 排成分子在上、分母在下的横线分数。独立等式可用 `$$\frac{a}{b}$$`。
 
 ## 边界
 
 - 只影响启用后新生成的助手回复，不会重写已有聊天记录。
-- 回复仍在流式输出时，数学源码可能先以文本出现；回复落定后才会排版成分数线。
-- 规则要求模型保留非分数的斜杠用法，例如日期、文件路径、网址、版本号、`km/h` 与代码块；遇到代码或用户明确要求纯文本、原始 TeX 时仍以用户要求为准。模型偶尔忽略规则时，回复仍可能显示斜杠。
-- 插件只向主模型请求加入一段简短的排版规则，不调用额外的模型、网络或工具，也不读取或上传任何数据。
-
-如需恢复原始写法，在 **插件** 页关闭 **分数横线** 即可。
+- 这是对主模型的规则引导，不保证每次都遵守。模型偶尔仍可能写出 `3/4` 或冗长代码；流式输出时也可能先看到 TeX 源码，回复落定后再排版。
+- 插件每次主模型请求会增加一段固定提示词。v1.1.0 的规则约 1008 个字符，比 v1.0.0 的 1040 个字符略短；它可能减少冗余输出带来的 token，但实际总用量取决于模型和任务，不能保证净节省。
+- 非分数的斜杠用法（日期、文件路径、网址、版本号、`km/h` 与代码）保持原样；用户明确要求原始 TeX、纯文本或完整源码时以用户要求为准。
+- 插件不调用额外的模型、工具或网络，也不读取或上传任何数据。在 **插件** 页关闭 **分数横线 · 精简排版** 即可停用。
 
 ## English
 
-**Fraction bars** asks the main model to write fractions in TeX, so new DeepSeek Harness replies display the numerator above the denominator with a horizontal fraction bar. It adds one short prompt section to each main-model request and calls no extra models, tools, or network services. Existing replies are unchanged. The model may occasionally still write `3/4`, and TeX source may appear while a reply streams.
+**Fraction bars · concise formatting** adds one short reply-style rule to each main-model request. It asks the assistant to answer first, cut filler and repetition, avoid dumping unnecessary or unchanged code, and use clean Markdown with language-tagged fences. When the user asks for detail or full code, it should still be provided. The same prompt asks for fractions in TeX so DeepSeek Harness displays them as stacked fractions with a horizontal bar. This is guidance, not a hard token limit or a guarantee; total token use varies by task. The plugin reads or uploads no data and calls no additional models, tools, or network services.
