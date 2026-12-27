@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Fraction bars",
-    "description": "Asks the main model to write fractions in TeX, which DSH displays as stacked fractions with a horizontal bar in new replies. The model may occasionally still write 3/4, and TeX source may be visible while a reply streams. Adds one short prompt section to each main model request; reads or uploads no data and calls no extra tools. Earlier replies are unchanged; turn it off in Plugins."
+    "title": "Fraction bars · concise formatting",
+    "description": "Adds a short reply-style rule to main-model requests: lead with the answer, cut filler and repetition, avoid dumping unnecessary code, and use clean Markdown. It also asks the model to write fractions in TeX, which DSH displays as stacked fractions with a horizontal bar. The aim is less redundant output and lower token use, though the model may occasionally ignore the guidance. TeX source may be visible while a reply streams. The plugin reads or uploads no data and calls no extra tools; earlier replies stay unchanged. Turn it off in Plugins."
   }
 }
